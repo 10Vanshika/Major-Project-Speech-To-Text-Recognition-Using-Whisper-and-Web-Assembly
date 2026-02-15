@@ -12,7 +12,10 @@
 
 /// <reference lib="webworker" />
 
-import { pipeline, type AutomaticSpeechRecognitionPipeline } from '@huggingface/transformers'
+import { pipeline, env, type AutomaticSpeechRecognitionPipeline } from '@huggingface/transformers'
+
+// Route model fetches through the Vite caching proxy
+env.remoteHost = self.location.origin + '/hf-proxy/'
 import type { WorkerInMessage, WorkerOutMessage, TranscriptSegment } from '@/types'
 
 declare const self: DedicatedWorkerGlobalScope
